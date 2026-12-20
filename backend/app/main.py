@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.api.routes.episodes import router as episodes_router
 from app.api.routes.projects import router as projects_router
 from app.db.session import engine
 
@@ -13,6 +14,7 @@ app = FastAPI(
 
 
 app.include_router(projects_router, prefix="/api/v1")
+app.include_router(episodes_router, prefix="/api/v1")
 
 
 @app.get("/")

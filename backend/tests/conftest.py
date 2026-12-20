@@ -28,7 +28,10 @@ def client():
     connection = test_engine.connect()
     transaction = connection.begin()
 
-    db = Session(bind=connection)
+    db = Session(
+        bind=connection,
+        join_transaction_mode="create_savepoint",
+    )
 
     def override_get_db():
         yield db
