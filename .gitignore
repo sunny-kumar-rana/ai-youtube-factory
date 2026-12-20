@@ -14,3 +14,14 @@ storage/thumbnails/
 
 *.log
 .DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Backend secrets
+backend/.env
