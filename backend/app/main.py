@@ -1,23 +1,25 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.api.routes.projects import router as projects_router
 from app.db.session import engine
-
 
 app = FastAPI(
     title="AI YouTube Factory API",
-    description="Backend API for documentary production management.",
     version="0.1.0",
+    description="Production management API for AI YouTube Factory.",
 )
+
+
+app.include_router(projects_router, prefix="/api/v1")
 
 
 @app.get("/")
 def root():
     return {
-        "application": "AI YouTube Factory",
+        "message": "AI YouTube Factory API",
         "version": "0.1.0",
-        "status": "running",
     }
 
 
@@ -33,10 +35,7 @@ def health_check():
         }
 
     except SQLAlchemyError:
-        raise HTTPException(
-            status_code=503,
-            detail={
-                "status": "unhealthy",
-                "database": "disconnected",
-            },
-        )
+        return {
+            "status": "unhealthy",
+            "database": "disconnected",
+        }
