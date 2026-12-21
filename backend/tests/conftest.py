@@ -24,15 +24,24 @@ def prepare_test_database():
 
 
 @pytest.fixture
-def client():
+def db():
     connection = test_engine.connect()
     transaction = connection.begin()
 
-    db = Session(
+    session = Session(
         bind=connection,
         join_transaction_mode="create_savepoint",
     )
 
+    yield session
+
+    session.close()
+    transaction.rollback()
+    connection.close()
+
+
+@pytest.fixture
+def client(db):
     def override_get_db():
         yield db
 
@@ -42,6 +51,3 @@ def client():
         yield test_client
 
     fastapi_app.dependency_overrides.clear()
-    db.close()
-    transaction.rollback()
-    connection.close()
