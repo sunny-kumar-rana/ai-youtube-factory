@@ -1,11 +1,9 @@
 from alembic import context
-from sqlalchemy import pool
-from sqlalchemy.engine import Connection
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, pool
 
+import app.models  # noqa: F401
 from app.core.config import settings
 from app.db.session import Base
-import app.models
 
 config = context.config
 

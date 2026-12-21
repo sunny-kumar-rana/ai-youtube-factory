@@ -52,6 +52,27 @@ class Asset(Base):
         nullable=True,
     )
 
+    license_url: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+
+    attribution: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+
+    license_notes: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+
+    license_status: Mapped[str] = mapped_column(
+        String(30),
+        default="unverified",
+        nullable=False,
+    )
+
     status: Mapped[str] = mapped_column(
         String(30),
         default="pending",
