@@ -63,6 +63,35 @@ services:
     networks:
       - ai-youtube-network
 
+  media-worker:
+    build:
+      context: ../../backend
+      dockerfile: Containerfile
+    container_name: ayf-media-worker
+    restart: unless-stopped
+
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/ayf_app
+      STORAGE_ROOT: /app/storage
+      WORKER_ID: ayf-media-worker
+
+    volumes:
+      - ../../storage:/app/storage:Z
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib, shutil, sys; sys.exit(0 if shutil.which('ffmpeg') and shutil.which('ffprobe') and pathlib.Path('/app/storage').is_dir() else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - ai-youtube-network
+
 volumes:
   ayf_postgres_data:
     name: ayf_postgres_data

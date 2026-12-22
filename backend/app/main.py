@@ -5,6 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.api.routes.approvals import router as approvals_router
 from app.api.routes.assets import router as assets_router
 from app.api.routes.episodes import router as episodes_router
+from app.api.routes.media_jobs import router as media_jobs_router
 from app.api.routes.production_tasks import router as production_tasks_router
 from app.api.routes.projects import router as projects_router
 from app.api.routes.research_sources import router as research_sources_router
@@ -25,6 +26,7 @@ app.include_router(scripts_router, prefix="/api/v1")
 app.include_router(assets_router, prefix="/api/v1")
 app.include_router(approvals_router, prefix="/api/v1")
 app.include_router(production_tasks_router, prefix="/api/v1")
+app.include_router(media_jobs_router, prefix="/api/v1")
 
 
 @app.get("/")
