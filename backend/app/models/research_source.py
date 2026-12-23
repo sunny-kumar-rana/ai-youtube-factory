@@ -21,10 +21,16 @@ class ResearchSource(Base):
         default=uuid.uuid4,
     )
 
-    episode_id: Mapped[uuid.UUID] = mapped_column(
+    episode_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True),
         ForeignKey("episodes.id", ondelete="CASCADE"),
-        nullable=False,
+        nullable=True,
+    )
+
+    topic_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("topics.id", ondelete="CASCADE"),
+        nullable=True,
     )
 
     title: Mapped[str] = mapped_column(
@@ -41,6 +47,19 @@ class ResearchSource(Base):
         String(200),
         nullable=True,
     )
+
+    author: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    publication_date: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    retrieved_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    source_type: Mapped[str] = mapped_column(
+        String(40), default="secondary", nullable=False
+    )
+    extracted_content: Mapped[str | None] = mapped_column(Text, nullable=True)
+    summary: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     verification_status: Mapped[str] = mapped_column(
         String(30),

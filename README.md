@@ -55,3 +55,41 @@ podman compose -f infrastructure/podman/compose.yaml up media-worker
 The service mounts `./storage` at `/app/storage` and connects to PostgreSQL by
 the `postgres` service name. Do not start the worker until the storage mount
 exists and the database schema is current.
+
+## Topic discovery and research
+
+The first documentary research module uses configured RSS/Atom feeds. It does
+not require API keys and does not scrape arbitrary websites. Configure feeds as
+JSON arrays in `backend/.env`:
+
+```dotenv
+DISCOVERY_RSS_FEEDS=["https://www.nasa.gov/blogs/feed/","https://www.sciencedaily.com/rss/all.xml","https://spectrum.ieee.org/feeds/feed.rss","https://publicdomainreview.org/feed/"]
+RESEARCH_RSS_FEEDS=["https://www.nasa.gov/blogs/feed/","https://www.sciencedaily.com/rss/all.xml","https://spectrum.ieee.org/feeds/feed.rss","https://publicdomainreview.org/feed/"]
+```
+
+Apply migrations, then use the API workflow:
+
+```bash
+cd backend
+.venv/bin/python -m alembic upgrade head
+
+# Discover and persist deduplicated candidates
+curl -X POST http://127.0.0.1:8081/api/v1/topics/discover \
+  -H 'Content-Type: application/json' \
+  -d '{"feeds":["https://example.org/discovery.xml"],"limit":25}'
+
+# Create, score, shortlist, research, and approve only with an explicit
+# editorial decision at each status transition.
+curl -X POST http://127.0.0.1:8081/api/v1/topics \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"A hidden infrastructure system","category":"hidden_systems_infrastructure"}'
+```
+
+Important endpoints are `GET /api/v1/topics`, `GET /api/v1/topics/{id}`,
+`POST /api/v1/topics/{id}/score` or `/rescore`, `/shortlist`, `/research`, `/approve`, and
+`/reject`. Research produces source-attributed dossier data. Claims are
+created at `/api/v1/topics/{id}/claims` and can only be marked supported or
+contradicted when at least one source is linked; a single linked source is
+explicitly flagged for independent corroboration. Scores are normalized
+editorial heuristics. In particular, competition/saturation is not YouTube
+analytics and must not be presented as verified popularity data.

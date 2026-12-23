@@ -3,6 +3,7 @@ import json
 import subprocess
 
 import pytest
+
 from app.core.config import settings
 from app.services.media_processor import (
     process_media_job,

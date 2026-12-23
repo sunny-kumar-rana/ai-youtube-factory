@@ -2,6 +2,12 @@ from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 import pytest
+from test_media_jobs import (
+    create_test_asset,
+    create_test_episode,
+    create_test_job,
+)
+
 from app.core.config import settings
 from app.models.asset import Asset
 from app.models.media_job import MediaJob
@@ -14,11 +20,6 @@ from app.services.media_queue import (
     recover_expired_jobs,
 )
 from app.services.storage_paths import publish_output_file
-from test_media_jobs import (
-    create_test_asset,
-    create_test_episode,
-    create_test_job,
-)
 
 
 def create_queue_job(

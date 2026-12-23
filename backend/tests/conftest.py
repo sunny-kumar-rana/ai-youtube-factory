@@ -1,13 +1,14 @@
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.db.session import Base, get_db
 from app.main import app as fastapi_app
 
-TEST_DATABASE_URL = settings.DATABASE_URL.rsplit("/", 1)[0] + "/ayf_test"
+TEST_DATABASE_URL = make_url(settings.DATABASE_URL).set(database="ayf_test")
 
 test_engine = create_engine(
     TEST_DATABASE_URL,

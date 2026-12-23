@@ -1,5 +1,6 @@
 # ruff: noqa: B008
 
+from datetime import UTC, datetime
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -41,6 +42,8 @@ def create_research_source(
 
     source = ResearchSource(
         episode_id=episode_id,
+        retrieved_at=datetime.now(UTC),
+        accessed_at=datetime.now(UTC),
         **source_data.model_dump(),
     )
 

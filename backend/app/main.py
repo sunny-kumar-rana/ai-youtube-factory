@@ -10,6 +10,7 @@ from app.api.routes.production_tasks import router as production_tasks_router
 from app.api.routes.projects import router as projects_router
 from app.api.routes.research_sources import router as research_sources_router
 from app.api.routes.scripts import router as scripts_router
+from app.api.routes.topics import router as topics_router
 from app.db.session import engine
 
 app = FastAPI(
@@ -27,6 +28,7 @@ app.include_router(assets_router, prefix="/api/v1")
 app.include_router(approvals_router, prefix="/api/v1")
 app.include_router(production_tasks_router, prefix="/api/v1")
 app.include_router(media_jobs_router, prefix="/api/v1")
+app.include_router(topics_router, prefix="/api/v1")
 
 
 @app.get("/")

@@ -7,6 +7,11 @@ from pathlib import Path
 from uuid import UUID
 
 import pytest
+from conftest import test_engine
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session, sessionmaker
+from test_media_jobs import create_test_asset, create_test_episode, create_test_job
+
 from app import worker
 from app.core.config import settings
 from app.db.session import get_db
@@ -19,10 +24,6 @@ from app.services.media_queue import (
     recover_expired_jobs,
 )
 from app.services.storage_paths import resolve_input_path
-from conftest import test_engine
-from fastapi.testclient import TestClient
-from sqlalchemy.orm import Session, sessionmaker
-from test_media_jobs import create_test_asset, create_test_episode, create_test_job
 
 
 @pytest.fixture
