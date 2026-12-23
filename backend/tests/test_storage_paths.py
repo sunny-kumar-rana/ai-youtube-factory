@@ -51,6 +51,16 @@ def test_resolve_output_path(storage_root):
     output = resolve_output_path("renders/episode-001/final.mp4")
 
     assert output == storage_root / "renders/episode-001/final.mp4"
+
+
+def test_missing_storage_root_is_created(tmp_path, monkeypatch):
+    root = tmp_path / "new-storage"
+    monkeypatch.setattr(settings, "STORAGE_ROOT", root)
+
+    output = resolve_output_path("media_jobs/render.mp4")
+
+    assert root.is_dir()
+    assert output == root / "media_jobs/render.mp4"
     assert output.parent.is_dir()
 
 

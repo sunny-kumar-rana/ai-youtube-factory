@@ -31,6 +31,7 @@ def validate_runtime() -> None:
             "Missing required media tools: " + ", ".join(missing_tools)
         )
 
+    settings.STORAGE_ROOT.mkdir(parents=True, exist_ok=True)
     storage_root = settings.STORAGE_ROOT.resolve()
     if not storage_root.is_dir():
         raise RuntimeError(
@@ -125,6 +126,7 @@ def process_claimed_job(
             "video_processing",
             "thumbnail_generation",
             "video_render",
+            "timeline_render",
         }
 
         temporary_output_path = (

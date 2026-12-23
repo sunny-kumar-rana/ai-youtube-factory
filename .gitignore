@@ -25,3 +25,7 @@ __pycache__/
 
 # Backend secrets
 backend/.env
+
+# Frontend dependencies and generated output
+frontend/node_modules/
+frontend/dist/

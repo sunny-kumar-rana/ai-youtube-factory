@@ -10,6 +10,7 @@ from app.services.storage_paths import (
     resolve_input_path,
     resolve_output_path,
 )
+from app.services.timeline_renderer import render_timeline
 
 FFPROBE_TIMEOUT = 120
 FFMPEG_TIMEOUT = 3600
@@ -348,7 +349,7 @@ def _render_video(
 
 def process_media_job(
     job_type: str,
-    input_path: str,
+    input_path: str | None,
     output_path: str | None,
     config: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -360,12 +361,18 @@ def process_media_job(
         "video_processing",
         "thumbnail_generation",
         "video_render",
+        "timeline_render",
     }
 
     if job_type not in supported_types:
         raise ValueError(f"Unsupported media job type: {job_type}")
 
     config = materialize_media_job_config(job_type, config)
+    if job_type == "timeline_render":
+        destination = _require_output_path(output_path)
+        return render_timeline(config["manifest"], str(destination.relative_to(destination.parents[1])), preset=config.get("preset", "medium"))
+    if input_path is None:
+        raise ValueError(f"Job {job_type} requires an input path")
     source = resolve_input_path(input_path)
 
     if job_type == "metadata_extraction":

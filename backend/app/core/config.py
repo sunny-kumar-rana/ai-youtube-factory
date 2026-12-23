@@ -14,6 +14,14 @@ class Settings(BaseSettings):
     WORKER_HEARTBEAT_INTERVAL: int = 15
     WORKER_LEASE_TIMEOUT: int = 90
     WORKER_POLL_INTERVAL: int = 3
+    PIPER_BINARY: str | None = None
+    PIPER_MODEL: str | None = None
+    PIPER_CONFIG: str | None = None
+    PIPER_VOICE: str = "default"
+    ESPEAK_VOICE: str = "en-us"
+    OLLAMA_BASE_URL: str = "http://127.0.0.1:11434"
+    OLLAMA_MODEL: str = ""
+    OLLAMA_TIMEOUT_SECONDS: int = 900
 
     model_config = SettingsConfigDict(
         env_file=".env",

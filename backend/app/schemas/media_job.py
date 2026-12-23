@@ -16,6 +16,7 @@ MediaJobType = Literal[
     "video_processing",
     "thumbnail_generation",
     "video_render",
+    "timeline_render",
 ]
 
 MediaJobStatus = Literal[
@@ -66,6 +67,14 @@ class VideoRenderConfig(StrictConfig):
     preset: Literal["ultrafast", "fast", "medium"] = "medium"
 
 
+class TimelineRenderConfig(StrictConfig):
+    manifest: dict[str, Any]
+    timeline_id: UUID | None = None
+    resolution: Literal["1080p"] = "1080p"
+    frame_rate: Literal[30] = 30
+    preset: Literal["ultrafast", "fast", "medium"] = "medium"
+
+
 CONFIG_MODELS = {
     "metadata_extraction": MetadataExtractionConfig,
     "checksum": ChecksumConfig,
@@ -73,6 +82,7 @@ CONFIG_MODELS = {
     "video_processing": VideoProcessingConfig,
     "thumbnail_generation": ThumbnailGenerationConfig,
     "video_render": VideoRenderConfig,
+    "timeline_render": TimelineRenderConfig,
 }
 
 

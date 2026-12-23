@@ -321,6 +321,26 @@ def complete_job_with_output(
         job.lease_token = None
         job.updated_at = now
 
+        if job.job_type == "timeline_render":
+            from app.models.asset import Asset
+            from app.models.workflow import TimelineComposition
+
+            asset = db.get(Asset, job.asset_id) if job.asset_id else None
+            if asset is not None:
+                asset.status = "ready"
+                asset.file_size_bytes = published_file.stat().st_size
+                asset.mime_type = "video/mp4"
+                asset.duration_seconds = metadata.get("duration_seconds")
+                asset.width = metadata.get("width")
+                asset.height = metadata.get("height")
+                asset.frame_rate = metadata.get("frame_rate")
+                asset.video_codec = metadata.get("video_codec")
+                asset.audio_codec = metadata.get("audio_codec")
+            timeline_id = (job.config or {}).get("timeline_id")
+            timeline = db.get(TimelineComposition, timeline_id) if timeline_id else None
+            if timeline is not None:
+                timeline.status = "rendered"
+
         db.commit()
         return True
 

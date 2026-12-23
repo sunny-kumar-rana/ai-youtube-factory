@@ -19,7 +19,7 @@ AssetType = Literal[
 
 AssetStatus = Literal["pending", "ready", "rejected", "archived"]
 
-LicenseStatus = Literal["unverified", "verified", "rejected"]
+LicenseStatus = Literal["unverified", "verified", "rejected", "not_applicable"]
 
 
 class AssetCreate(BaseModel):
@@ -44,6 +44,12 @@ class AssetUpdate(BaseModel):
     license_notes: str | None = None
     license_status: LicenseStatus | None = None
     status: AssetStatus | None = None
+
+
+class AssetLicenseReview(BaseModel):
+    reviewer: str = Field(min_length=1, max_length=150)
+    confirmed: bool
+    notes: str | None = None
 
 
 class AssetResponse(BaseModel):

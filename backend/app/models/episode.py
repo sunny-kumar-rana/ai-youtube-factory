@@ -27,6 +27,13 @@ class Episode(Base):
         nullable=False,
     )
 
+    editorial_plan_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("editorial_plans.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+
     title: Mapped[str] = mapped_column(
         String(250),
         nullable=False,

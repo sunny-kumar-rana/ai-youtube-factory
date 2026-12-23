@@ -1,3 +1,6 @@
+from app.core.config import settings
+
+
 def create_test_episode(client, title="Asset Test Episode"):
     project_response = client.post(
         "/api/v1/projects",
@@ -196,6 +199,42 @@ def test_verified_license_requires_license_type(client):
     )
 
     assert response.status_code == 409
+
+
+def test_uploaded_asset_requires_human_license_attestation(client, tmp_path, monkeypatch):
+    monkeypatch.setattr(settings, "STORAGE_ROOT", tmp_path / "storage")
+    episode_id = create_test_episode(client, "Uploaded Asset Episode")
+    response = client.post(
+        f"/api/v1/episodes/{episode_id}/assets/upload",
+        params={
+            "name": "Original scene plate",
+            "asset_type": "image",
+            "filename": "scene.png",
+            "license_type": "Original work",
+        },
+        content=b"fake-image-for-storage-test",
+        headers={"Content-Type": "image/png"},
+    )
+
+    assert response.status_code == 201
+    asset = response.json()
+    assert asset["status"] == "pending"
+    assert asset["license_status"] == "unverified"
+    assert (settings.STORAGE_ROOT / asset["storage_path"]).read_bytes() == b"fake-image-for-storage-test"
+
+    blocked = client.post(
+        f"/api/v1/assets/{asset['id']}/verify-license",
+        json={"reviewer": "Reviewer", "confirmed": False},
+    )
+    assert blocked.status_code == 409
+
+    verified = client.post(
+        f"/api/v1/assets/{asset['id']}/verify-license",
+        json={"reviewer": "Reviewer", "confirmed": True, "notes": "Original work"},
+    )
+    assert verified.status_code == 200
+    assert verified.json()["status"] == "ready"
+    assert verified.json()["license_status"] == "verified"
 
 
 def test_asset_rejects_invalid_asset_type(client):

@@ -1,0 +1,16 @@
+# AI provider architecture
+
+Provider-neutral adapters should expose capability discovery, availability, license metadata, cost estimation, generation and regeneration. Typed adapters are expected for language, research, image, video, speech, music and SFX. The registry selects by capability, not vendor. Requests record provider/model, estimate, authorization, status, usage, result/license and bounded retry count. Secrets remain in environment/secret storage; only references may be persisted.
+
+```python
+class ProviderAdapter(Protocol):
+    def capabilities(self) -> list[Capability]: ...
+    def availability(self) -> Availability: ...
+    def estimate(self, request: GenerationInput) -> CostEstimate: ...
+    def generate(self, request: GenerationInput) -> GenerationResult: ...
+    def regenerate(self, request: GenerationInput, prior: GenerationResult) -> GenerationResult: ...
+```
+
+Current operation: RSS/Atom is an unverified source-lead adapter; Piper/eSpeak NG are local TTS adapters; Ollama provides finished script generation only when a model is already installed on the loopback server; Wikimedia Commons search/import records licence and attribution metadata and leaves every asset unverified for human review. Ollama never pulls a model or connects to cloud endpoints. The provider screen persists enablement intent, a terms URL and an environment-variable name only; it never accepts or stores credential values. External AI image/video, research, music and SFX adapters remain unavailable until executable implementations exist. Paid requests are recorded as disabled regardless of submitted authorization.
+
+Before external activation, each adapter must publish supported formats, timeout/retry bounds, legal terms, commercial-use limits, an estimate, actual usage and result provenance. “Generated” does not mean unrestricted. Copyrighted film/anime footage must not be reused without a rights basis; unverified assets remain marked unverified. Test mocks must be labeled and must not masquerade as production generations.

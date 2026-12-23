@@ -24,6 +24,9 @@ def _relative_path(path: str) -> Path:
 
 
 def _storage_root() -> Path:
+    # A clean checkout has no ignored storage directory yet. Create only the
+    # configured root; individual input/output paths remain validated below.
+    settings.STORAGE_ROOT.mkdir(parents=True, exist_ok=True)
     root = settings.STORAGE_ROOT.resolve(strict=True)
 
     if not root.is_dir():
@@ -109,6 +112,7 @@ OUTPUT_EXTENSIONS = {
     },
     "thumbnail_generation": {"default": ".jpg"},
     "video_render": {"default": ".mp4"},
+    "timeline_render": {"default": ".mp4"},
 }
 
 

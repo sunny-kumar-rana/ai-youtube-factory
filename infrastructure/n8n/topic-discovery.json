@@ -1,0 +1,66 @@
+{
+  "name": "AI YouTube Factory topic discovery",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "47b79a73-4c6d-4b3d-9b63-1d06c32e4d26",
+      "name": "Every six hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.containers.internal:8000/api/v1/topics/discover",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"feeds\":[\"https://www.sciencedaily.com/rss/all.xml\",\"https://publicdomainreview.org/feed/\"],\"limit\":20}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "5e4378b0-052e-4c50-ac7e-56095f31ad2e",
+      "name": "Discover RSS topics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every six hours": {
+      "main": [
+        [
+          {
+            "node": "Discover RSS topics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "55c206c3-91c3-4c94-8d0d-aa5f448b452f",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

@@ -29,7 +29,7 @@ class MediaJob(Base):
         CheckConstraint(
             "job_type IN ('metadata_extraction', 'checksum', "
             "'audio_processing', 'video_processing', "
-            "'thumbnail_generation', 'video_render')",
+            "'thumbnail_generation', 'video_render', 'timeline_render')",
             name="ck_media_jobs_job_type",
         ),
         CheckConstraint(
